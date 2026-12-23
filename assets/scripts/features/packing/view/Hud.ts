@@ -87,7 +87,7 @@ export class Hud {
         const card = box(this.root, 'Caption', w, 170, 0, o.height / 2 - 108);
         card.angle = 0.7;
         this.kit.paper(card, w, 170);
-        text(card, o.caption, { size: 29, color: Palette.ink, font: this.kit.assets.font('hand'), w: o.width - 280, h: 200, lineHeight: 52 });
+        text(card, o.caption, { size: 29, color: Palette.ink, font: this.kit.assets.font('hand'), w: o.width - 280, h: 128, lineHeight: 52 });
         card.setScale(0.9, 0.9, 1);
         tween(card).to(0.28, { scale: Vec3.ONE }, { easing: 'backOut' }).start();
     }

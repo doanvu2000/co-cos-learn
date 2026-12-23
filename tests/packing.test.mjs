@@ -19,8 +19,8 @@ const solve = (level) => {
     return s;
 };
 
-test('đủ 12 màn, lời giải lấp kín bàn và số ô khớp', () => {
-    assert.equal(LEVELS.length, 12);
+test('đủ 20 màn, lời giải lấp kín bàn và số ô khớp', () => {
+    assert.equal(LEVELS.length, 20);
     LEVELS.forEach((level, i) => {
         const open = level.rows.join('').split('#').length - 1;
         const cells = level.pieces.reduce((n, [cat]) => n + CATS[cat].cells.length, 0);

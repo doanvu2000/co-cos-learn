@@ -13,7 +13,7 @@ import type { CatView } from './CatView';
 const CONTACT_MS = 80;
 const ENTER_STEP_MS = 75;
 const ENTER_LAND_MS = 260;
-const LAST_NOTE = 6;
+const LAST_NOTE = 7;
 const MAX_UNDO_PUFFS = 4;
 
 interface Table {

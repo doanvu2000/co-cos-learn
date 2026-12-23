@@ -6,8 +6,8 @@ import { box, sprite } from '../../../core/Ui';
 import { CHAPTER_NAME, LEVELS } from '../domain/Levels';
 import { CatView } from './CatView';
 
-const COLUMNS = 3;
-const TILE = { w: 150, h: 178, gapX: 26, gapY: 22 };
+const COLUMNS = 4;
+const TILE = { w: 150, h: 178, gapX: 20, gapY: 16 };
 const SHOT = { w: 132, h: 131, y: 14.5 };
 const TOP = 290;
 const CAT_CELL = 74;

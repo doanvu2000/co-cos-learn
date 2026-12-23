@@ -42,8 +42,21 @@ export class BoardView {
     highlight(cells: readonly Cell[] | null): void {
         const { paint, fade } = this.glow;
         Tween.stopAllByTarget(fade);
-        if (cells) this.fill(paint, cells, Palette.green);
-        tween(fade).to(0.08, { opacity: cells ? GLOW_ALPHA : 0 }).start();
+        if (!cells) {
+            tween(fade).to(0.08, { opacity: 0 }).start();
+            return;
+        }
+        this.fill(paint, cells, Palette.green);
+        tween(fade).to(0.08, { opacity: GLOW_ALPHA }).call(() => this.breathe(fade)).start();
+    }
+
+    private breathe(fade: UIOpacity): void {
+        tween(fade)
+            .to(0.45, { opacity: GLOW_ALPHA * 0.72 }, { easing: 'sineInOut' })
+            .to(0.45, { opacity: GLOW_ALPHA }, { easing: 'sineInOut' })
+            .union()
+            .repeatForever()
+            .start();
     }
 
     flash(cells: readonly Cell[], color: Color, alpha: number, seconds: number): void {
