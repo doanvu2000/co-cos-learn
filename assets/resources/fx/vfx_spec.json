@@ -1,0 +1,321 @@
+{
+  "version": 1,
+  "units": {
+    "ui": "đơn vị khung 720 x 1280, Unity nhân 0.5556",
+    "board": "ô chiếu, Cocos nhân layout.cell, Unity 1 ô = 1 world unit",
+    "time": "ms",
+    "angle": "độ, 0 = phải, 90 = lên",
+    "size": "đường kính hạt",
+    "drag": "v *= exp(-drag * dt)",
+    "fadeOut": "phần cuối của life dùng để mờ dần",
+    "perEdge": "số hạt mỗi cạnh hở, count là max",
+    "stagger": "mỗi hạt sau trễ thêm bấy nhiêu ms"
+  },
+  "limits": {
+    "poolBoard": 72,
+    "poolUi": 32,
+    "ambient": 20,
+    "maxAlive": 96,
+    "dtMax": 0.033,
+    "lowQualityScale": 0.5
+  },
+  "palette": {
+    "cream": "#FFF3DC",
+    "straw": "#F0DDB4",
+    "gold": "#F5CF86",
+    "red": "#C3342B",
+    "green": "#4E9A68",
+    "pink": "#EE86A0",
+    "heart": "#F0586C",
+    "leaf": "#C8602C",
+    "puff": "#FFFDF6",
+    "rose": "#E0607F"
+  },
+  "effects": {
+    "pick": {
+      "space": "board",
+      "layers": [
+        {
+          "tex": "thread",
+          "layer": "high",
+          "delay": 0,
+          "count": 4,
+          "shape": "ring",
+          "radius": 0.7,
+          "angle": "outward",
+          "speed": [0.6, 1.2],
+          "size": [0.3, 0.42],
+          "grow": 0,
+          "life": [500, 800],
+          "alpha": 1,
+          "drag": 2,
+          "gravity": -0.8,
+          "spin": [-180, 180],
+          "fadeOut": 0.4,
+          "colors": ["puff", "straw"]
+        }
+      ]
+    },
+    "turn": {
+      "space": "board",
+      "layers": [
+        {
+          "tex": "puff",
+          "layer": "low",
+          "delay": 60,
+          "count": 4,
+          "shape": "ring",
+          "radius": 0.95,
+          "angle": "outward",
+          "speed": [0.4, 0.8],
+          "size": [0.42, 0.6],
+          "grow": 0.35,
+          "life": [320, 460],
+          "alpha": 0.65,
+          "drag": 4.2,
+          "gravity": 0,
+          "spin": [0, 0],
+          "fadeOut": 0.6,
+          "colors": ["puff"]
+        }
+      ]
+    },
+    "place": {
+      "space": "board",
+      "layers": [
+        {
+          "tex": "puff",
+          "layer": "low",
+          "delay": 80,
+          "count": 16,
+          "perEdge": 2,
+          "shape": "openEdges",
+          "radius": 0.66,
+          "angle": "outward",
+          "speed": [0.5, 1.4],
+          "size": [0.46, 0.72],
+          "grow": 0.55,
+          "life": [450, 700],
+          "alpha": 0.8,
+          "drag": 4.2,
+          "gravity": 0,
+          "spin": [0, 0],
+          "fadeOut": 0.6,
+          "colors": ["puff"]
+        },
+        {
+          "tex": "thread",
+          "layer": "high",
+          "delay": 80,
+          "count": 3,
+          "shape": "ring",
+          "radius": 0.9,
+          "angle": "outward",
+          "speed": [0.7, 1.2],
+          "size": [0.28, 0.38],
+          "grow": 0,
+          "life": [600, 900],
+          "alpha": 1,
+          "drag": 2,
+          "gravity": -0.8,
+          "spin": [-180, 180],
+          "fadeOut": 0.4,
+          "colors": ["puff"]
+        }
+      ]
+    },
+    "reject": {
+      "space": "board",
+      "layers": [
+        {
+          "tex": "thread",
+          "layer": "high",
+          "delay": 40,
+          "count": 6,
+          "shape": "ring",
+          "radius": 0.8,
+          "angle": "outward",
+          "speed": [0.8, 1.4],
+          "size": [0.3, 0.44],
+          "grow": 0,
+          "life": [450, 700],
+          "alpha": 1,
+          "drag": 2.4,
+          "gravity": -1,
+          "spin": [-260, 260],
+          "fadeOut": 0.4,
+          "colors": ["puff", "straw"]
+        }
+      ]
+    },
+    "hint": {
+      "space": "board",
+      "layers": [
+        {
+          "tex": "glow",
+          "layer": "low",
+          "delay": 420,
+          "count": 1,
+          "shape": "point",
+          "radius": 0,
+          "angle": [0, 0],
+          "speed": [0, 0],
+          "size": [3.2, 3.2],
+          "grow": 0.6,
+          "life": [900, 900],
+          "alpha": 0.75,
+          "drag": 0,
+          "gravity": 0,
+          "spin": [0, 0],
+          "fadeOut": 0.7,
+          "colors": ["gold"]
+        },
+        {
+          "tex": "spark",
+          "layer": "high",
+          "delay": 460,
+          "count": 10,
+          "shape": "ring",
+          "radius": 0.9,
+          "angle": "outward",
+          "speed": [1.6, 2.8],
+          "size": [0.34, 0.6],
+          "grow": -0.2,
+          "life": [450, 800],
+          "alpha": 1,
+          "drag": 3.2,
+          "gravity": 0,
+          "spin": [-90, 90],
+          "fadeOut": 0.4,
+          "colors": ["gold", "cream"]
+        }
+      ]
+    },
+    "undo": {
+      "space": "board",
+      "layers": [
+        {
+          "tex": "puff",
+          "layer": "low",
+          "delay": 0,
+          "count": 5,
+          "shape": "ring",
+          "radius": 0.7,
+          "angle": "outward",
+          "speed": [0.4, 0.9],
+          "size": [0.42, 0.62],
+          "grow": 0.35,
+          "life": [320, 480],
+          "alpha": 0.65,
+          "drag": 4.2,
+          "gravity": 0,
+          "spin": [0, 0],
+          "fadeOut": 0.6,
+          "colors": ["puff"]
+        }
+      ]
+    },
+    "winWave": {
+      "space": "board",
+      "note": "gọi 1 lần cho mỗi con mèo, max 4 con, lệch nhau 80 ms",
+      "layers": [
+        {
+          "tex": "heart",
+          "layer": "high",
+          "delay": 120,
+          "count": 2,
+          "shape": "point",
+          "radius": 0.25,
+          "angle": [65, 115],
+          "speed": [0.8, 1.5],
+          "size": [0.38, 0.56],
+          "grow": 0,
+          "life": [900, 1200],
+          "alpha": 1,
+          "drag": 1.2,
+          "gravity": 0,
+          "spin": [-30, 30],
+          "fadeOut": 0.35,
+          "colors": ["heart"]
+        }
+      ]
+    },
+    "winPetals": {
+      "space": "ui",
+      "note": "chỉ gọi sau khi đã chụp ảnh",
+      "layers": [
+        {
+          "tex": "petal",
+          "layer": "ui",
+          "delay": 0,
+          "count": 24,
+          "stagger": 45,
+          "shape": "topLine",
+          "radius": 360,
+          "angle": [255, 285],
+          "speed": [150, 260],
+          "size": [38, 60],
+          "grow": 0,
+          "life": [2200, 3000],
+          "alpha": 0.95,
+          "drag": 0.1,
+          "gravity": 0,
+          "spin": [-140, 140],
+          "sway": 26,
+          "flip": true,
+          "fadeOut": 0.25,
+          "colors": ["pink", "rose", "gold"]
+        }
+      ]
+    },
+    "openLevel": {
+      "space": "board",
+      "note": "gọi khi mỗi con mèo đáp xuống khay, lệch nhau 75 ms",
+      "layers": [
+        {
+          "tex": "puff",
+          "layer": "low",
+          "delay": 0,
+          "count": 4,
+          "shape": "ring",
+          "radius": 0.6,
+          "angle": "outward",
+          "speed": [0.4, 0.8],
+          "size": [0.38, 0.56],
+          "grow": 0.3,
+          "life": [300, 450],
+          "alpha": 0.65,
+          "drag": 4.2,
+          "gravity": 0,
+          "spin": [0, 0],
+          "fadeOut": 0.6,
+          "colors": ["puff"]
+        }
+      ]
+    },
+    "gainFish": {
+      "space": "ui",
+      "layers": [
+        {
+          "tex": "spark",
+          "layer": "ui",
+          "delay": 480,
+          "count": 6,
+          "shape": "ring",
+          "radius": 44,
+          "angle": "outward",
+          "speed": [130, 230],
+          "size": [28, 44],
+          "grow": -16,
+          "life": [350, 550],
+          "alpha": 1,
+          "drag": 3.2,
+          "gravity": 0,
+          "spin": [-90, 90],
+          "fadeOut": 0.4,
+          "colors": ["gold", "cream"]
+        }
+      ]
+    }
+  }
+}
