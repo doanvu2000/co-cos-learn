@@ -1,0 +1,10 @@
+{
+  "web": {
+    "deploy": {
+      "domain": "game.jinvu.vn",
+      "path": "/document/cat-album",
+      "tool": "git push repo game-app-document, nhánh master",
+      "lastUrl": "https://game.jinvu.vn/document/cat-album"
+    }
+  }
+}
